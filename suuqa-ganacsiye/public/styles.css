@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --sand:#F3ECDC;
+  --sand-deep:#E9DFC7;
+  --ink:#1C2521;
+  --ink-soft:#54615A;
+  --teal:#0E3B3D;
+  --teal-light:#CFE0DA;
+  --amber:#C8862E;
+  --brick:#A8452E;
+  --radius:14px;
+  --shadow: 0 2px 10px rgba(14,59,61,0.08);
+  --shadow-lift: 0 10px 30px rgba(14,59,61,0.14);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--sand);
+  color:var(--ink);
+  font-family:'Manrope', sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3,.display{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+.mono{ font-family:'IBM Plex Mono', monospace; }
+button{ font-family:'Manrope'; }
+
+/* ---------- nav ---------- */
+.site-nav{
+  position:sticky; top:0; z-index:50;
+  background:var(--teal); color:var(--sand);
+  padding:0 20px;
+}
+.nav-inner{
+  max-width:1120px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; padding:16px 0;
+}
+.logo{ display:flex; flex-direction:column; }
+.logo-name{ font-size:21px; font-weight:700; font-family:'Fraunces'; color:var(--sand); }
+.logo-sub{ font-size:10.5px; opacity:0.65; text-transform:uppercase; letter-spacing:0.06em; margin-top:1px; }
+.nav-links{ display:flex; gap:22px; align-items:center; }
+.nav-links a{ font-size:14px; font-weight:600; color:rgba(243,236,220,0.75); transition:color .15s ease; }
+.nav-links a:hover{ color:var(--sand); }
+.nav-cta{
+  background:var(--amber); color:#fff !important; padding:9px 16px; border-radius:8px;
+  font-weight:700 !important;
+}
+.nav-cta:hover{ filter:brightness(0.95); }
+
+/* ---------- hero ---------- */
+.hero{
+  max-width:1120px; margin:0 auto; padding:48px 20px 30px 20px;
+}
+.hero-eyebrow{
+  font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--brick); margin-bottom:10px;
+}
+.hero h1{ font-size:clamp(28px, 4.5vw, 44px); color:var(--teal); margin:0 0 12px 0; max-width:640px; line-height:1.15; }
+.hero p{ font-size:16px; color:var(--ink-soft); max-width:520px; margin:0 0 26px 0; line-height:1.5; }
+
+.search-bar{
+  display:flex; gap:10px; max-width:560px; background:#fff; padding:6px; border-radius:12px;
+  box-shadow:var(--shadow); border:1px solid rgba(14,59,61,0.06);
+}
+.search-bar input{
+  flex:1; border:none; padding:11px 12px; font-size:15px; font-family:'Manrope'; background:none; color:var(--ink);
+}
+.search-bar input:focus{ outline:none; }
+.search-bar button{
+  background:var(--teal); color:var(--sand); border:none; padding:11px 20px; border-radius:8px;
+  font-weight:700; font-size:14px; cursor:pointer;
+}
+
+/* ---------- chips ---------- */
+.chips{ max-width:1120px; margin:0 auto; padding:0 20px 26px 20px; display:flex; gap:8px; flex-wrap:wrap; }
+.chip{
+  padding:8px 15px; border-radius:100px; font-size:13.5px; font-weight:600;
+  background:#fff; border:1.5px solid var(--sand-deep); cursor:pointer; color:var(--teal);
+}
+.chip.active{ background:var(--teal); color:var(--sand); border-color:var(--teal); }
+
+/* ---------- shop grid ---------- */
+.section{ max-width:1120px; margin:0 auto; padding:0 20px 60px 20px; }
+.section-title{ font-size:22px; color:var(--teal); margin:0 0 18px 0; display:flex; align-items:center; gap:10px; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; }
+
+.stall{
+  background:#fff; border-radius:var(--radius); box-shadow:var(--shadow);
+  border:1px solid rgba(14,59,61,0.06); overflow:hidden; transition:box-shadow .18s ease, transform .18s ease;
+}
+.stall:hover{ box-shadow:var(--shadow-lift); transform:translateY(-2px); }
+.stall-top{ display:flex; align-items:center; gap:12px; padding:16px; cursor:pointer; position:relative; }
+.stamp{
+  width:46px; height:46px; border-radius:50%; flex:none; background:var(--teal-light); color:var(--teal);
+  display:flex; align-items:center; justify-content:center; font-family:'Fraunces'; font-weight:700; font-size:17px;
+  border:2px dashed var(--teal);
+}
+.featured-flag{
+  position:absolute; top:0; right:0; background:var(--amber); color:#fff; font-size:10.5px; font-weight:700;
+  padding:4px 10px; border-bottom-left-radius:8px; letter-spacing:0.03em; text-transform:uppercase;
+}
+.stall-info{ flex:1; min-width:0; }
+.stall-name{ font-size:16.5px; font-weight:700; font-family:'Fraunces'; color:var(--teal); margin:0 0 2px 0; }
+.stall-meta{ font-size:12.5px; color:var(--ink-soft); }
+.stall-count{ font-size:12px; color:var(--amber); font-weight:700; white-space:nowrap; }
+.chevron{ transition:transform .2s ease; color:var(--teal); opacity:0.6; flex:none;}
+.stall.open .chevron{ transform:rotate(180deg); }
+
+.products{ display:none; border-top:1px dashed var(--sand-deep); }
+.stall.open .products{ display:block; }
+.product-row{ display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px dashed var(--sand-deep); }
+.product-row:last-child{ border-bottom:none; }
+.product-name{ flex:1; font-size:14.5px; font-weight:600; }
+.unavailable-tag{ display:block; font-size:11.5px; font-weight:600; color:var(--brick); margin-top:2px; }
+.product-price{ font-size:14.5px; font-weight:700; color:var(--teal); white-space:nowrap; }
+.reserve-btn{
+  background:var(--amber); color:#fff; border:none; padding:8px 12px; border-radius:8px;
+  font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;
+}
+.reserve-btn:disabled{ background:#cbcbcb; cursor:not-allowed; }
+
+.empty{ text-align:center; padding:60px 20px; color:var(--ink-soft); grid-column:1/-1; }
+.empty h3{ color:var(--teal); margin-bottom:6px; font-size:19px; }
+
+/* ---------- footer ---------- */
+footer{ background:var(--teal); color:rgba(243,236,220,0.6); padding:30px 20px; text-align:center; font-size:13px; }
+footer strong{ color:var(--sand); }
+
+/* ---------- forms (sell page) ---------- */
+.form-card{
+  background:#fff; border-radius:var(--radius); padding:26px; box-shadow:var(--shadow);
+  border:1px solid rgba(14,59,61,0.06); max-width:520px; margin:0 auto;
+}
+.field{ margin-bottom:16px; }
+.field label{ display:block; font-size:12.5px; font-weight:700; color:var(--teal); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.03em; }
+.field input, .field select{
+  width:100%; padding:12px 13px; border-radius:9px; border:1.5px solid var(--sand-deep);
+  font-size:14.5px; font-family:'Manrope'; background:var(--sand); color:var(--ink);
+}
+.field input:focus, .field select:focus{ outline:2px solid var(--amber); outline-offset:1px; border-color:var(--amber); background:#fff; }
+.hint{ font-size:12.5px; color:var(--ink-soft); margin-top:6px; line-height:1.5; }
+.btn{
+  background:var(--teal); color:var(--sand); border:none; padding:13px 20px; border-radius:9px;
+  font-weight:700; font-size:14.5px; cursor:pointer;
+}
+.btn:hover{ filter:brightness(1.15); }
+.btn.full{ width:100%; }
+.btn.secondary{ background:transparent; color:var(--brick); border:1.5px solid var(--brick); }
+
+.token-box{
+  background:var(--teal-light); border:1.5px dashed var(--teal); border-radius:10px; padding:16px;
+  margin-top:16px; font-size:13.5px; color:var(--teal); line-height:1.6;
+}
+.token-box .mono{ display:block; background:#fff; padding:8px 10px; border-radius:6px; margin-top:8px; word-break:break-all; font-size:13px; }
+
+.toast{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+  background:var(--teal); color:var(--sand); padding:11px 20px; border-radius:100px;
+  font-size:13.5px; font-weight:600; box-shadow:0 4px 16px rgba(0,0,0,0.2);
+  opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+  z-index:100; max-width:90%; text-align:center;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(-6px); }
+
+@media (max-width:640px){
+  .nav-links a:not(.nav-cta){ display:none; }
+}
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }

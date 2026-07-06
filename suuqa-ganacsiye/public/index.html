@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Suuqa Ganacsiye — See it before you go</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browse real shops and prices in Bosaso before you leave the house.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-name">Suuqa Ganacsiye</span>
+      <span class="logo-sub">Bosaso's shop directory</span>
+    </div>
+    <div class="nav-links">
+      <a href="/">Browse</a>
+      <a href="/sell.html">List your shop</a>
+      <a href="/admin" class="nav-cta">Sell on Suuqa Ganacsiye</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Bosaso · Puntland</p>
+  <h1>Check what shops actually have — before you make the trip.</h1>
+  <p>Search real inventory from real shops around Bosaso. Reserve an item and confirm it on WhatsApp in seconds.</p>
+  <div class="search-bar">
+    <input id="searchInput" type="text" placeholder="Search shops or products…" autocomplete="off">
+    <button id="searchBtn">Search</button>
+  </div>
+</div>
+
+<div class="chips" id="categoryChips"></div>
+
+<div class="section">
+  <h2 class="section-title">Shops near you</h2>
+  <div class="grid" id="shopGrid">
+    <div class="empty"><p>Loading shops…</p></div>
+  </div>
+</div>
+
+<footer>
+  <strong>Suuqa Ganacsiye</strong> — built for Bosaso shop owners and buyers.
+  <br>Want your shop listed? <a href="/sell.html" style="color:#fff; text-decoration:underline;">Add it here</a>.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

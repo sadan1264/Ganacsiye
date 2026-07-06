@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>List your shop — Suuqa Ganacsiye</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-name">Suuqa Ganacsiye</span>
+      <span class="logo-sub">Bosaso's shop directory</span>
+    </div>
+    <div class="nav-links">
+      <a href="/">Browse</a>
+      <a href="/sell.html">List your shop</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero" style="padding-bottom:10px;">
+  <p class="hero-eyebrow">For shop owners</p>
+  <h1 style="font-size:30px;">List what you sell in under a minute.</h1>
+  <p>New shops are reviewed before they go live, so buyers can trust every listing on Suuqa Ganacsiye.</p>
+</div>
+
+<div class="section" style="padding-top:10px;">
+  <div class="form-card" id="signupCard">
+    <h2 style="color:var(--teal); font-size:19px; margin-top:0;">Create your shop</h2>
+    <div class="field">
+      <label>Shop name</label>
+      <input id="shopName" type="text" placeholder="e.g. Hodan Supermarket">
+    </div>
+    <div class="field">
+      <label>WhatsApp number (with country code)</label>
+      <input id="shopPhone" type="text" placeholder="e.g. 25290XXXXXXX">
+      <p class="hint">This is the number buyers will message to confirm a reservation.</p>
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <select id="shopCategory">
+        <option>Grocery</option>
+        <option>Electronics</option>
+        <option>Clothing</option>
+        <option>Pharmacy</option>
+        <option>Restaurant</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Area in Bosaso</label>
+      <input id="shopLocation" type="text" placeholder="e.g. Wadada Warta, Horumar">
+    </div>
+    <button class="btn full" id="submitShopBtn">Submit for review</button>
+  </div>
+
+  <div class="form-card" id="tokenCard" style="display:none; margin-top:20px;">
+    <h2 style="color:var(--teal); font-size:19px; margin-top:0;">You're almost live</h2>
+    <p class="hint">Your shop is pending admin approval. Save this link — it's the only way to manage your products:</p>
+    <div class="token-box">
+      Bookmark this page to add and edit your items anytime.
+      <span class="mono" id="manageLink"></span>
+    </div>
+    <a class="btn full" style="display:block; text-align:center; margin-top:16px;" id="goToDashboard">Go to my dashboard now</a>
+  </div>
+
+  <div class="form-card" style="margin-top:20px; text-align:center;">
+    <p class="hint" style="margin:0;">Already have a shop? <a href="#" id="haveShopLink" style="color:var(--brick); font-weight:700; text-decoration:underline;">Open your dashboard</a></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="sell.js"></script>
+</body>
+</html>
